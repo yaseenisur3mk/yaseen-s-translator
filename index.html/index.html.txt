@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Yaseen's Translator</title>
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <p>This site will translate English signs to Arabic!</p>
+</body>
+</html>

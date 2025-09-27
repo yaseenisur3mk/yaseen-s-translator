@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>yaseen ahmed's translator</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <p>This site will translate English signs to Arabic!</p>
+</body>
+</html>
+<p dir="rtl" style="font-size: 24px; color: gold;">
+  مرحبًا بك في موقع الترجمة الأسطوري!
+</p>
+<img src="my-image.jpg" alt="Legendary Sign" width="300">
+<button onclick="alert('ترجمة قادمة!')">
+  ترجم الآن
+</button>
+<video id="cam" autoplay playsinline width="300"></video>
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+  .then(stream => {
+    document.getElementById('cam').srcObject = stream;
+  })
+  .catch(error => {
+    console.error("Camera error:", error);
+  });
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera Translator</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+  <style>
+    body { background: #111; color: #0ff; text-align: center; font-family: sans-serif; }
+    video, canvas { width: 300px; margin-top: 20px; }
+    #output { font-size: 24px; color: gold; margin-top: 20px; direction: rtl; }
+  </style>
+</head>
+<body>
+  <h1>📸 English to Arabic Translator</h1>
+  <video id="cam" autoplay playsinline></video>
+  <canvas id="snap" hidden></canvas>
+  <div id="output">الترجمة ستظهر هنا</div>
+  <script>
+    const video = document.getElementById('cam');
+    const canvas = document.getElementById('snap');
+    const output = document.getElementById('output');
+
+    // Start camera
+    navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+      video.srcObject = stream;
+    });
+
+    // Translation dictionary (expand as needed)
+    const dictionary = {
+      "hello": "مرحبا",
+      "exit": "مخرج",
+      "emergency": "طوارئ",
+      "hospital": "مستشفى",
+      "pharmacy": "صيدلية"
+    };
+
+    // OCR + Translate every 3 seconds
+    setInterval(() => {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      Tesseract.recognize(canvas, 'eng').then(result => {
+        let text = result.data.text.trim().toLowerCase();
+        let words = text.split(/\s+/);
+        let translated = words.map(w => dictionary[w] || "❓").join(" ");
+        output.innerText = translated;
+      });
+    }, 3000);
+  </script>
+</body>
+</html>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Cairo', sans-serif;
+  }
+</style>
+body {
+  font-family: 'Arial', 'Segoe UI', 'Tahoma', sans-serif;
+}
+<p dir="rtl" style="font-size: 24px; color: gold;">
+  مرحبًا بك في موقع الترجمة الأسطوري!
+</p>
+document.getElementById("output").innerText = "مرحبا";
+<p dir="rtl" style="font-size: 24px; color: gold;">
+  مرحبًا بك في موقع الترجمة الأسطوري!
+</p>
+Tesseract.recognize(canvas, 'eng').then(result => {
+  let text = result.data.text.trim().toLowerCase();
+  console.log("OCR result:", text); // Check what it actually reads
+  let words = text.split(/\s+/);
+  let translated = words.map(w => dictionary[w] || "❓").join(" ");
+  document.getElementById("output").innerText = translated;
+});
+document.getElementById("output").innerText = "مرحبا بك";
+<button onclick="runOCR()">Translate</button>
+<script>
+function runOCR() {
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  Tesseract.recognize(canvas, 'eng').then(result => {
+    let text = result.data.text.trim().toLowerCase();
+    let words = text.split(/\s+/);
+    let translated = words.map(w => dictionary[w] || "❓").join(" ");
+    output.innerText = translated;
+  });
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+<script>
+navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+  document.getElementById('cam').srcObject = stream;
+});
+
+setInterval(() => {
+  const canvas = document.getElementById('snap');
+  const video = document.getElementById('cam');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+
+  Tesseract.recognize(canvas, 'eng').then(result => {
+    let englishText = result.data.text.trim();
+    console.log("OCR result:", englishText);
+    // You can now translate this text to Arabic
+  });
+}, 5000); // Every 5 seconds
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Translator</title>
+</head>
+<body>
+  <h1>🎙️ Speak English, See Arabic</h1>
+  <button onclick="startListening()">Start Listening</button>
+  <p id="english"></p>
+  <p id="arabic" dir="rtl" style="font-size: 24px; color: gold;"></p>
+
+  <script>
+    const englishOutput = document.getElementById("english");
+    const arabicOutput = document.getElementById("arabic");
+
+    function startListening() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.onresult = function(event) {
+        const englishText = event.results[0][0].transcript;
+        englishOutput.innerText = "You said: " + englishText;
+
+        // Translate to Arabic using Google Translate API
+        fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=${encodeURIComponent(englishText)}`)
+          .then(res => res.json())
+          .then(data => {
+            const arabicText = data[0][0][0];
+            arabicOutput.innerText = arabicText;
+          });
+      };
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
+<div id="controls">
+  <button onclick="startListening()">🎙️ Translate Voice</button>
+</div>
+
+<video id="cam" autoplay playsinline></video>
+<canvas id="snap" hidden></canvas>
+<div id="output" dir="rtl"></div>
+#controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+#controls button {
+  background-color: gold;
+  color: black;
+  font-size: 16px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Legendary Translator</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #111;
+      color: gold;
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    #cam {
+      width: 300px;
+      margin-top: 20px;
+    }
+    #output {
+      font-size: 24px;
+      margin-top: 20px;
+      direction: rtl;
+    }
+    #controls {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+    #controls button {
+      background-color: gold;
+      color: black;
+      font-size: 16px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    h1 {
+      color: cyan;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <button onclick="startListening()">🎙️ Translate Voice</button>
+  </div>
+
+  <h1>💡 Speak English, See Arabic</h1>
+  <video id="cam" autoplay playsinline></video>
+  <canvas id="snap" hidden></canvas>
+
+  <button onclick="runOCR()">Translate</button>
+  <div id="output">ماذا يجب أن نفعل الآن</div>
+
+  <script>
+    const video = document.getElementById('cam');
+    const canvas = document.getElementById('snap');
+    const output = document.getElementById('output');
+
+    // Start camera
+    navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+      video.srcObject = stream;
+    });
+
+    // OCR + Translate
+    function runOCR() {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      Tesseract.recognize(canvas, 'eng', { logger: m => console.log(m) }).then(result => {
+        const text = result.data.text.trim().toLowerCase().replace(/\s/g, '');
+        const dictionary = {
+          "up": "فوق",
+          "down": "تحت",
+          "exit": "مخرج",
+          "emergency": "طوارئ"
+        };
+        const words = text.split(/\s+/);
+        const translated = words.map(w => dictionary[w] || "❓");
+        output.innerText = translated.join(" ");
+      });
+    }
+
+    // Voice Translator
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.continuous = false;
+
+    recognition.onresult = function(event) {
+      const englishText = event.results[0][0].transcript;
+      fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=${encodeURIComponent(englishText)}`)
+        .then(res => res.json())
+        .then(data => {
+          const arabicText = data[0][0][0];
+          output.innerText = arabicText;
+          const utter = new SpeechSynthesisUtterance(arabicText);
+          utter.lang = 'ar-SA';
+          speechSynthesis.speak(utter);
+        });
+    };
+
+    recognition.onend = () => recognition.start();
+
+    function startListening() {
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
+<h2 style="color: gold;">TRANSLATE ARABIC TO ENGLISH SLOT </h2>
+
+<div id="textBox">
+  <textarea id="arabicInput" placeholder="اكتب هنا..." dir="rtl"></textarea>
+  <button onclick="translateArabic()">Translate</button>
+</div>
+
+<p id="englishOutput" style="font-size: 20px; color: cyan;"></p>
+#textBox {
+  background-color: black;
+  border: 2px solid gold;
+  padding: 20px;
+  width: 300px;
+  margin: 30px auto;
+  border-radius: 12px;
+}
+
+#textBox textarea {
+  width: 100%;
+  height: 100px;
+  font-size: 18px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #222;
+  color: gold;
+  font-family: 'Cairo', sans-serif;
+  resize: none;
+}
+
+#textBox button {
+  margin-top: 10px;
+  background-color: gold;
+  color: black;
+  font-size: 16px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+function translateArabic() {
+  const arabicText = document.getElementById("arabicInput").value;
+  fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=${encodeURIComponent(arabicText)}`)
+    .then(res => res.json())
+    .then(data => {
+      const englishText = data[0][0][0];
+      document.getElementById("englishOutput").innerText = englishText;
+    });
+}
+function translateArabic() {
+  const arabicText = document.getElementById("arabicInput").value;
+
+  fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(arabicText)}&langpair=ar|en`)
+    .then(res => res.json())
+    .then(data => {
+      const englishText = data.responseData.translatedText;
+      document.getElementById("englishOutput").innerText = englishText;
+    })
+    .catch(err => {
+      document.getElementById("englishOutput").innerText = "Translation failed ❌";
+      console.error("Translation error:", err);
+    });
+}
+function translateArabic() {
+  const arabicText = document.getElementById("arabicInput").value.trim();
+
+  if (!arabicText) {
+    document.getElementById("englishOutput").innerText = "❌ Please enter Arabic text";
+    return;
+  }
+
+  fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(arabicText)}&langpair=ar|en`)
+    .then(res => res.json())
+    .then(data => {
+      const englishText = data.responseData.translatedText;
+      document.getElementById("englishOutput").innerText = englishText || "❌ No translation found";
+    })
+    .catch(err => {
+      document.getElementById("englishOutput").innerText = "❌ Translation failed";
+      console.error("Translation error:", err);
+    });
+}
+.catch(err => {
+  document.getElementById("englishOutput").innerText = "❌ Translation failed: " + err.message;
+  console.error("Translation error:", err);
+});
+<p id="englishOutput" style="font-size: 20px; color: cyan;"></p>
+function translateArabic() {
+  const arabicText = document.getElementById("arabicInput").value.trim();
+
+  if (!arabicText) {
+    document.getElementById("englishOutput").innerText = "❌ Please enter Arabic text";
+    return;
+  }
+
+  fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(arabicText)}&langpair=ar|en`)
+    .then(res => res.json())
+    .then(data => {
+      const englishText = data.responseData.translatedText;
+      document.getElementById("englishOutput").innerText = englishText || "❌ No translation found";
+    })
+    .catch(err => {
+      document.getElementById("englishOutput").innerText = "❌ Translation failed: " + err.message;
+      console.error("Translation error:", err);
+    });
+}
+<h2 style="color: gold;">TRANSLATE ARABIC TO ENGLISH ok</h2>
+
+<div id="textBox">
+  <textarea id="arabicInput" placeholder="اكتب هنا..." dir="rtl"></textarea>
+  <button onclick="translateArabic()">Translate</button>
+</div>
+
+<p id="englishOutput" style="font-size: 20px; color: cyan;"></p>
+
+#textBox {
+  background-color: black;
+  border: 2px solid gold;
+  padding: 20px;
+  width: 300px;
+  margin: 30px auto;
+  border-radius: 12px;
+}
+
+#textBox textarea {
+  width: 100%;
+  height: 100px;
+  font-size: 18px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #222;
+  color: gold;
+  font-family: 'Cairo', sans-serif;
+  resize: none;
+}
+
+#textBox button {
+  margin-top: 10px;
+  background-color: gold;
+  color: black;
+  font-size: 16px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+<script>
+function translateArabic() {
+  const arabicText = document.getElementById("arabicInput").value.trim();
+
+  if (!arabicText) {
+    document.getElementById("englishOutput").innerText = "❌ Please enter Arabic text";
+    return;
+  }
+
+  fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(arabicText)}&langpair=ar|en`)
+    .then(res => res.json())
+    .then(data => {
+      const englishText = data.responseData.translatedText;
+      document.getElementById("englishOutput").innerText = englishText || "❌ No translation found";
+    })
+    .catch(err => {
+      document.getElementById("englishOutput").innerText = "❌ Translation failed: " + err.message;
+      console.error("Translation error:", err);
+    });
+}
+</script>
+<head>
+<link rel="icon" type="image/png" href="assets/favicon.png">
